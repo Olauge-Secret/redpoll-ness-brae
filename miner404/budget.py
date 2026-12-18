@@ -105,6 +105,11 @@ class Budget:
             self._reserved_credits += estimate
             return True
 
+    def release(self, estimate: float) -> None:
+        with self._lock:
+            self._reserved_calls -= 1
+            self._reserved_credits -= estimate
+
     def settle(self, estimate: float, model: str, usage: object | None, unknown: float | None = None) -> None:
 
         if usage is not None:
